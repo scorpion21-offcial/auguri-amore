@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Per Giulia 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+body {
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at top, #ffe6f0, #ffd1e6, #ffccd9);
+  font-family:'Playfair Display', serif;
+  overflow:hidden;
+}
+
+/* Busta */
+.envelope{
+  position:relative;
+  width:420px;
+  height:280px;
+  background: linear-gradient(145deg, #ffb6c1, #ff8fa3);
+  border-radius:25px;
+  border:3px solid gold;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  cursor:pointer;
+  perspective:1000px;
+  transform-style: preserve-3d;
+  z-index:1;
+}
+
+/* Scritta sulla busta (parte vuota sopra la linguetta) */
+.text-on-envelope{
+  position:absolute;
+  top:90px; /* un po' più in basso rispetto a prima */
+  left:50%;
+  transform:translateX(-50%);
+  font-family:'Great Vibes', cursive;
+  font-size:36px;
+  color:gold;
+  text-shadow:0 0 10px #fff, 0 0 25px #ff99aa;
+  pointer-events:none;
+  z-index:3;
+}
+
+/* Linguetta */
+.flap{
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100px;
+  background: linear-gradient(145deg, #ff99b3, #e67389);
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  transform-origin: top;
+  transition: transform 1s ease-in-out;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-top-left-radius:25px;
+  border-top-right-radius:25px;
+  z-index:2;
+  box-shadow:0 6px 15px rgba(0,0,0,0.2);
+}
+.flap .heart{
+  font-size:50px;
+  color:#ffcccc;
+  text-shadow:0 0 20px #ff99aa, 0 0 40px #ff80a0;
+  animation:pulse 1.3s infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.25);}}
+
+/* Lettera */
+.letter{
+  position:absolute;
+  top:50%; left:50%;
+  width:320px; height:270px;
+  background: linear-gradient(145deg, #fffdfd, #ffeaea);
+  border: 1.5px solid rgba(212, 175, 55, 0.3);
+  border-radius: 18px;
+  text-align: center;
+  padding: 25px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25), inset 0 0 15px rgba(255, 240, 245, 0.8);
+  transform: translate(-50%, -50%) translateY(120px);
+  opacity: 0;
+  transition: all 1.3s ease;
+  z-index:3;
+  overflow-y: auto;
+}
+.letter h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #b5175e;
+  margin-bottom: 15px;
+}
+.letter p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  color: #4a3b3b;
+  text-align: justify;
+  line-height: 1.8;
+  text-align-last: center;
+}
+.letter::-webkit-scrollbar { width: 6px; }
+.letter::-webkit-scrollbar-thumb { background: #d63384; border-radius: 3px; }
+.name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 30px;
+  color: #c48c00;
+  text-shadow: 0 0 6px #fff;
+  margin-top: 10px;
+}
+
+/* Bottoni fighi */
+.buttons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease;
+}
+.btn{
+  position:relative;
+  padding:12px 25px;
+  font-size:16px;
+  font-family:'Playfair Display', serif;
+  font-weight:600;
+  color:white;
+  background: linear-gradient(45deg, #ff6fa3, #ff3d6f, #ff6fa3);
+  background-size:200% 200%;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  box-shadow:0 6px 15px rgba(0,0,0,0.3);
+  transition:0.5s all ease;
+}
+.btn::before{
+  content:'';
+  position:absolute;
+  top:-5px; left:-5px;
+  width:calc(100% + 10px);
+  height:calc(100% + 10px);
+  border-radius:30px;
+  background: linear-gradient(45deg, #ff3d6f, #ff6fa3, #ff99aa);
+  z-index:-1;
+  filter:blur(15px);
+  opacity:0.7;
+}
+.btn:hover{
+  transform:scale(1.1);
+  background-position:100% 0;
+  box-shadow:0 10px 25px rgba(255,105,180,0.6);
+}
+
+/* Apertura */
+.envelope.open .flap { transform: rotateX(180deg); }
+.envelope.open .letter { transform: translate(-50%, -50%) translateY(-20px); opacity: 1; }
+.envelope.open .buttons { opacity: 1; transform: translateY(0); transition-delay: 1.2s; }
+
+/* Cuori fluttuanti */
+.hearts{
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:1;
+}
+.hearts span{
+  position:absolute;
+  color:#ff99aa;
+  font-size:22px;
+  top:100%;
+  animation: float 8s linear infinite;
+}
+@keyframes float{0%{transform:translateY(0) scale(1); opacity:1;}100%{transform:translateY(-850px) scale(1.4); opacity:0;}}
+</style>
+</head>
+<body>
+
+<div class="envelope" id="envelope">
+  <div class="text-on-envelope">X la vita mia</div>
+  <div class="flap"><div class="heart">💖</div></div>
+  <div class="letter">
+    <h2>💖 Buon Compleanno, Giulia 💖</h2>
+    <p>
+      Oggi non è solo il tuo compleanno, ma il giorno in cui il mondo ha ricevuto una persona meravigliosa…  
+      e io ho avuto la fortuna di incontrarla. ✨<br><br>
+      Sei il mio sorriso più bello, il mio pensiero costante, la parte più dolce delle mie giornate.<br>
+      Ogni tuo gesto, ogni tuo sguardo, ogni tua risata riempie il mio cuore di felicità. 💞<br><br>
+      Ti auguro una vita piena di amore, sogni che diventano realtà e momenti che ti facciano brillare gli occhi come quando sorridi. 💫<br><br>
+      Ti amo per come sei e per tutto ciò che stiamo costruendo insieme. ❤️
+    </p>
+    <div class="name">Tuo per sempre,<br>Damiano 💍</div>
+    <div class="buttons">
+      <button class="btn" id="albumBtn">📸 Album</button>
+      <button class="btn" id="scopriBtn">💖 Scopri</button>
+    </div>
+  </div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+const envelope = document.getElementById('envelope');
+const heartsContainer = document.getElementById('hearts');
+let audio;
+
+envelope.addEventListener('click', () => {
+  envelope.classList.toggle('open');
+  if(envelope.classList.contains('open')) {
+    for (let i = 0; i < 60; i++) {
+      const conf = document.createElement('span');
+      conf.innerHTML = "💗";
+      conf.style.left = Math.random() * 100 + '%';
+      conf.style.fontSize = Math.random() * 20 + 14 + 'px';
+      conf.style.animationDelay = Math.random() * 5 + 's';
+      heartsContainer.appendChild(conf);
+    }
+    audio = new Audio('compleanno.mp3');
+    audio.volume = 0.4;
+    audio.play().catch(() => {
+      alert("Clicca di nuovo sulla busta per far partire la musica 🎵");
+    });
+  } else {
+    heartsContainer.innerHTML = '';
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+  }
+});
+
+document.getElementById('albumBtn').addEventListener('click', () => {
+  window.location.href = 'album.html';
+});
+document.getElementById('scopriBtn').addEventListener('click', () => {
+  window.location.href = 'sorpresa.html';
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📸 Album di Giulia 💖</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: radial-gradient(circle at top, #ffe6f0, #ffd1e6);
+  overflow: hidden;
+}
+
+/* ───── CONTAINER CON CORNICE LED ROSSA ───── */
+.album-container {
+  position: relative;
+  width: 80%;
+  max-width: 800px;
+  height: 80%;
+  background: #fff0f5;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(255,0,70,0.5);
+  animation: ledGlow 2s infinite alternate;
+}
+
+@keyframes ledGlow {
+  0% { box-shadow: 0 0 15px rgba(255,0,70,0.6), inset 0 0 10px rgba(255,0,100,0.4); }
+  100% { box-shadow: 0 0 35px rgba(255,0,70,1), inset 0 0 20px rgba(255,0,100,0.8); }
+}
+
+/* Cuori fluttuanti */
+.heart-border {
+  position: absolute;
+  width: 100%; height: 100%;
+  top: 0; left: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+.heart-border span {
+  position: absolute;
+  font-size: 20px;
+  color: #ff4d6e;
+  opacity: 0.8;
+  animation: floatHeart 6s infinite;
+}
+@keyframes floatHeart {
+  0% { transform: translateY(0) scale(0.8); opacity:0.8; }
+  50% { transform: translateY(-50px) scale(1.2); opacity:0.4; }
+  100% { transform: translateY(-100px) scale(0.8); opacity:0; }
+}
+
+/* ───── FOTO SLIDESHOW ───── */
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* adatta immagine al rettangolo */
+  background: radial-gradient(circle, #ffe6f0, #ffd1e6);
+  border-radius: 15px;
+  opacity: 0;
+  transition: opacity 1s ease;
+  position: absolute;
+}
+img.active { opacity: 1; }
+
+/* ───── BOTTONI ───── */
+#startBtn {
+  padding: 12px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(45deg, #ff6fa3, #ff3d6f, #ff6fa3);
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.3s all;
+  z-index: 10;
+}
+#startBtn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 20px rgba(255,0,100,0.5);
+}
+
+/* ───── BOTTONE TORNA A CASA ───── */
+#backBtn {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: linear-gradient(45deg, #ff9ecb, #ff3d6f);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 18px;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(255,0,100,0.3);
+  z-index: 20;
+  transition: 0.3s ease;
+}
+#backBtn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 18px rgba(255,0,100,0.5);
+}
+
+/* ───── CONTROLLI STILE YOUTUBE ───── */
+.controls {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.85);
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  gap: 10px;
+  box-sizing: border-box;
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+  font-size: 14px;
+  z-index: 10;
+}
+.controls button {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+}
+.controls button:hover { color: #ff3d6f; }
+.progress-container {
+  flex: 1;
+  height: 6px;
+  background: #555;
+  border-radius: 3px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+.progress {
+  height: 100%;
+  background: #ff3d6f;
+  width: 0%;
+  border-radius: 3px;
+  transition: width 0.1s linear;
+}
+.time { min-width: 60px; text-align: center; }
+.volume-container {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.volume-container input[type="range"] {
+  width: 100px;
+}
+</style>
+</head>
+<body>
+
+<div class="album-container">
+  <button id="backBtn">🏠 Torna alla Home</button>
+  <img src="0.jpg" class="active" id="slide">
+  <button id="startBtn">💖 Inizia 💖</button>
+  <audio id="music" src="Piccola Stella.mp3"></audio>
+
+  <div class="controls">
+    <button id="playPause">⏯️</button>
+    <div class="progress-container" id="progressContainer">
+      <div class="progress" id="progress"></div>
+    </div>
+    <div class="time" id="time">0:00 / 3:50</div>
+    <div class="volume-container">
+      🔊<input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.5">
+    </div>
+    <button id="zoomIn">🔍+</button>
+    <button id="zoomOut">🔍-</button>
+  </div>
+
+  <!-- Cuori decorativi -->
+  <div class="heart-border">
+    <span style="left:10%; animation-delay:0s;">💗</span>
+    <span style="left:30%; animation-delay:1s; font-size:24px;">💖</span>
+    <span style="left:60%; animation-delay:2s; font-size:18px;">💞</span>
+    <span style="left:80%; animation-delay:3s; font-size:22px;">💓</span>
+  </div>
+</div>
+
+<script>
+const images = [
+  '1.jpg','2.jpg','3.jpg','4.jpg','5.jpg',
+  '6.jpg','7.jpg','8.jpg','9.jpg','10.jpg',
+  '11.jpg','12.jpg'
+];
+
+const slide = document.getElementById('slide');
+const startBtn = document.getElementById('startBtn');
+const backBtn = document.getElementById('backBtn');
+const music = document.getElementById('music');
+const volumeSlider = document.getElementById('volumeSlider');
+const playPause = document.getElementById('playPause');
+const progress = document.getElementById('progress');
+const time = document.getElementById('time');
+const zoomIn = document.getElementById('zoomIn');
+const zoomOut = document.getElementById('zoomOut');
+const progressContainer = document.getElementById('progressContainer');
+
+const totalDuration = 230; // 3:50 = 230s
+const durationPerPhoto = totalDuration / images.length;
+
+let currentIndex = 0;
+let zoomLevel = 1;
+let interval;
+let startTime;
+let elapsedWhenPaused = 0;
+let playing = false;
+
+// Torna alla home
+backBtn.addEventListener('click', () => {
+  window.location.href = 'index.html';
+});
+
+// Avvio slideshow
+startBtn.addEventListener('click', () => {
+  startBtn.style.display = 'none';
+  startSlideshow();
+});
+
+function startSlideshow() {
+  music.volume = volumeSlider.value;
+  music.currentTime = 0;
+  music.play();
+  playing = true;
+  startTime = Date.now();
+  showPhoto(0);
+  interval = setInterval(update, 100);
+}
+
+function update() {
+  const elapsed = (Date.now() - startTime) / 1000 + elapsedWhenPaused;
+  if (elapsed >= totalDuration) {
+    clearInterval(interval);
+    music.pause();
+    return;
+  }
+
+  progress.style.width = (elapsed / totalDuration) * 100 + '%';
+  const minutes = Math.floor(elapsed / 60);
+  const seconds = Math.floor(elapsed % 60);
+  time.textContent = `${minutes}:${seconds.toString().padStart(2,'0')} / 3:50`;
+
+  const newIndex = Math.floor(elapsed / durationPerPhoto);
+  if (newIndex !== currentIndex && newIndex < images.length) {
+    showPhoto(newIndex);
+  }
+}
+
+function showPhoto(index) {
+  slide.classList.remove('active');
+  currentIndex = index;
+  slide.src = images[currentIndex];
+  setTimeout(() => slide.classList.add('active'), 50);
+}
+
+// Play/Pausa
+playPause.addEventListener('click', () => {
+  if (playing) {
+    playing = false;
+    clearInterval(interval);
+    music.pause();
+    elapsedWhenPaused += (Date.now() - startTime) / 1000;
+  } else {
+    playing = true;
+    startTime = Date.now();
+    music.play();
+    interval = setInterval(update, 100);
+  }
+});
+
+// Volume
+volumeSlider.addEventListener('input', () => {
+  music.volume = volumeSlider.value;
+});
+
+// Zoom
+zoomIn.addEventListener('click', () => {
+  zoomLevel += 0.1;
+  slide.style.transform = `scale(${zoomLevel})`;
+});
+zoomOut.addEventListener('click', () => {
+  zoomLevel -= 0.1;
+  if (zoomLevel < 0.5) zoomLevel = 0.5;
+  slide.style.transform = `scale(${zoomLevel})`;
+});
+
+// Clic sulla barra
+progressContainer.addEventListener('click', e => {
+  const rect = progressContainer.getBoundingClientRect();
+  const clickX = e.clientX - rect.left;
+  const pct = clickX / rect.width;
+  const newElapsed = pct * totalDuration;
+
+  elapsedWhenPaused = newElapsed;
+  startTime = Date.now();
+  showPhoto(Math.floor(newElapsed / durationPerPhoto));
+  progress.style.width = pct * 100 + '%';
+  music.currentTime = newElapsed;
+});
+</script>
+</body>
+</html>
